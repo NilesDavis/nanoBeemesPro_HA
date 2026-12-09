@@ -1,54 +1,56 @@
 # nanoBeemesPro Reader – Home Assistant Integration
 
-Custom Integration für den **BSED nanoBeemesPro** Lesekopf (auch bekannt als We Share Energy Lesekopf).
+*English | [Deutsch](README.de.md)*
 
-Liest Daten lokal über `http://<IP>/emeter.json` – kein Cloud-Abo erforderlich.
+Custom integration for the **BSED nanoBeemesPro** meter reading head (also known as We Share Energy reading head).
 
-## Sensoren
+Reads data locally via `http://<IP>/emeter.json` – no cloud subscription required.
 
-| Sensor | OBIS | Einheit |
+## Sensors
+
+| Sensor | OBIS | Unit |
 |---|---|---|
-| Aktuelle Wirkleistung | 16.7.0 | W |
-| Einspeisung (effektiv) | – | W |
-| Entnahme (effektiv) | – | W |
-| 16.7.0 - Einspeisung (Rohdaten) | 16.7.0 | W |
-| 16.7.0 - Entnahme (Rohdaten) | 16.7.0 | W |
-| Wirkenergie Bezug gesamt | 1.8.0 | kWh |
-| Wirkenergie Bezug Tarif 1 | 1.8.1 | kWh |
-| Wirkenergie Bezug Tarif 2 | 1.8.2 | kWh |
-| Wirkenergie Einspeisung gesamt | 2.8.0 | kWh |
-| Wirkenergie Einspeisung Tarif 1 | 2.8.1 | kWh |
-| Wirkenergie Einspeisung Tarif 2 | 2.8.2 | kWh |
-| Zählernummer | – | – |
+| Active power | 16.7.0 | W |
+| Export power (effective) | – | W |
+| Import power (effective) | – | W |
+| Export power (raw) | 16.7.0 | W |
+| Import power (raw) | 16.7.0 | W |
+| Total energy import | 1.8.0 | kWh |
+| Energy import tariff 1 | 1.8.1 | kWh |
+| Energy import tariff 2 | 1.8.2 | kWh |
+| Total energy export | 2.8.0 | kWh |
+| Energy export tariff 1 | 2.8.1 | kWh |
+| Energy export tariff 2 | 2.8.2 | kWh |
+| Meter number | – | – |
 
-Die Leistung (16.7.0) ist negativ bei Einspeisung (PV-Überschuss).
+Each sensor carries its OBIS code as the `obis_code` attribute (raw sensors additionally with `raw: true`). Every OBIS sensor also has a raw variant (suffix "(raw)").
 
-### Richtungs-Sensoren (Einspeisung / Entnahme)
+The power reading (16.7.0) is negative when exporting (PV surplus).
 
-Ab Version 1.4.0 werden aus der Wirkleistung zusätzlich zwei getrennte Richtungs-Sensoren
-abgeleitet (jeweils ≥ 0 W):
+### Direction sensors (import / export)
 
-- **Einspeisung** und **Entnahme (effektiv):** Die effektive Wirkleistung (echter 16.7.0
-  wenn verfügbar, sonst Delta-Schätzung aus 1.8.0/2.8.0) wird in die beiden Richtungen
-  aufgeteilt. Damit funktionieren diese Sensoren auch an Zählern, die 16.7.0 nicht liefern
-  (z.B. EMH mit `emstatus:1`).
-- **16.7.0 - Einspeisung/Entnahme (Rohdaten):** Split aus dem rohen 16.7.0-Zählerwert
-  (ohne `power_factor`-Skalierung). Bleiben `unknown`, wenn der Zähler 16.7.0 nicht liefert.
+Since version 1.4.0, two separate direction sensors are derived from the active power (each ≥ 0 W):
+
+- **Import power (effective)** and **Export power (effective):** The effective active power (real 16.7.0 when available, otherwise delta estimation from 1.8.0/2.8.0) is split into the two directions. This makes these sensors work on meters that do not provide 16.7.0 (e.g. EMH with `emstatus:1`).
+- **Import power (raw) / Export power (raw):** Split from the raw 16.7.0 register value (without `power_factor` scaling). Remain `unknown` when the meter does not provide 16.7.0.
+
+## Languages
+
+Since version 1.5.0 the integration follows the language configured in Home Assistant: the configuration flow and entity names are provided in English (`translations/en.json`, complete fallback) and German (`translations/de.json`). Entity names are resolved in the server language when an entity is first created; existing `entity_id`s remain unchanged.
 
 ## Installation
 
-1. Ordner `nanobeemespro_reader` in `<config>/custom_components/` kopieren
-2. Home Assistant neu starten
-3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → "nanoBeemesPro Reader"**
-4. IP-Adresse eingeben (z.B. `10.0.3.90`) und Abfrageintervall wählen (Standard: 5 Sek.)
+1. Copy the `nanobeemespro_reader` folder into `<config>/custom_components/`
+2. Restart Home Assistant
+3. **Settings → Devices & Services → Add Integration → "nanoBeemesPro Reader"**
+4. Enter the IP address (e.g. `10.0.3.90`) and choose a polling interval (default: 5 s)
 
-## Energie-Dashboard
+## Energy dashboard
 
-Die Sensoren `1.8.0` (Bezug) und `2.8.0` (Einspeisung) sind als `total_increasing` konfiguriert
-und können direkt im HA Energie-Dashboard unter **Netz → Stromverbrauch / Rückspeisung** eingetragen werden.
+The `1.8.0` (import) and `2.8.0` (export) sensors are configured as `total_increasing` and can be used directly in the HA Energy dashboard under **Grid → Grid consumption / Return to grid**.
 
-## Anforderungen
+## Requirements
 
-- Home Assistant 2023.1 oder neuer
-- Lesekopf im gleichen Netzwerk wie HA erreichbar
-- Kein Abo, keine Cloud
+- Home Assistant 2026.5 or newer (per `manifest.json`)
+- The reading head must be reachable in the same network as HA
+- No subscription, no cloud

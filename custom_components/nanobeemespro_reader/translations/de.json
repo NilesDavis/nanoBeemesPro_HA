@@ -5,7 +5,9 @@
         "title": "nanoBeemesPro Reader einrichten",
         "data": {
           "host": "IP-Adresse oder Hostname des Lesekopfs",
-          "scan_interval": "Abfrageintervall (Sekunden)"
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "power_factor": "Wandler-Faktor für Energiewerte (Standard: 1.0)",
+          "invert_power": "Leistung negieren (16.7.0 invertieren)"
         }
       }
     },
@@ -23,13 +25,41 @@
         "title": "nanoBeemesPro Reader konfigurieren",
         "data": {
           "host": "IP-Adresse oder Hostname des Lesekopfs",
-          "scan_interval": "Abfrageintervall (Sekunden)"
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "power_factor": "Wandler-Faktor für Energiewerte (Standard: 1.0)",
+          "invert_power": "Leistung negieren (16.7.0 invertieren)"
         }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zum Lesekopf fehlgeschlagen",
       "invalid_response": "Ungültige Antwort vom Lesekopf"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy_import_total": { "name": "Wirkenergie Bezug gesamt" },
+      "energy_import_total_raw": { "name": "Wirkenergie Bezug gesamt (Rohdaten)" },
+      "energy_import_tariff_1": { "name": "Wirkenergie Bezug Tarif 1" },
+      "energy_import_tariff_1_raw": { "name": "Wirkenergie Bezug Tarif 1 (Rohdaten)" },
+      "energy_import_tariff_2": { "name": "Wirkenergie Bezug Tarif 2" },
+      "energy_import_tariff_2_raw": { "name": "Wirkenergie Bezug Tarif 2 (Rohdaten)" },
+      "energy_export_total": { "name": "Wirkenergie Einspeisung gesamt" },
+      "energy_export_total_raw": { "name": "Wirkenergie Einspeisung gesamt (Rohdaten)" },
+      "energy_export_tariff_1": { "name": "Wirkenergie Einspeisung Tarif 1" },
+      "energy_export_tariff_1_raw": { "name": "Wirkenergie Einspeisung Tarif 1 (Rohdaten)" },
+      "energy_export_tariff_2": { "name": "Wirkenergie Einspeisung Tarif 2" },
+      "energy_export_tariff_2_raw": { "name": "Wirkenergie Einspeisung Tarif 2 (Rohdaten)" },
+      "active_power": { "name": "Aktuelle Wirkleistung" },
+      "active_power_raw": { "name": "Aktuelle Wirkleistung (Rohdaten)" },
+      "power_estimate": { "name": "Geschätzte Wirkleistung" },
+      "measurement_source": { "name": "Messquelle (Echt/Schätzung)" },
+      "power_effective": { "name": "Wirkleistung (effektiv)" },
+      "power_import_effective": { "name": "Entnahme (effektiv)" },
+      "power_export_effective": { "name": "Einspeisung (effektiv)" },
+      "active_power_import_raw": { "name": "Entnahme (Rohdaten)" },
+      "active_power_export_raw": { "name": "Einspeisung (Rohdaten)" },
+      "meter_number": { "name": "Zählernummer" }
     }
   }
 }

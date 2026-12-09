@@ -93,11 +93,8 @@ class BsedSensor(CoordinatorEntity, SensorEntity):
         else:
             self._attr_unique_id = f"{host}_{obis_id}"
 
-        # Friendly name: show if it's raw or scaled
-        if is_raw:
-            self._attr_name = f"{obis_key} - {meta['name']} (Rohdaten)"
-        else:
-            self._attr_name = f"{obis_key} - {meta['name']}"
+        self._attr_has_entity_name = True
+        self._attr_translation_key = meta["key"] + ("_raw" if is_raw else "")
 
         self._attr_native_unit_of_measurement = meta["unit"]
         self._attr_icon = meta["icon"]
@@ -110,7 +107,7 @@ class BsedSensor(CoordinatorEntity, SensorEntity):
 
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, host)},
-            name=f"nanoBeemesPro Reader ({host})",
+            name=f"nanoBeemesPro ({host})",
             manufacturer="BSED GmbH",
             model="nanoBeemesPro",
             configuration_url=f"http://{host}",
@@ -147,6 +144,10 @@ class BsedSensor(CoordinatorEntity, SensorEntity):
         return value
 
     @property
+    def extra_state_attributes(self) -> dict | None:
+        return {"obis_code": self._obis_key, "raw": self._is_raw}
+
+    @property
     def available(self) -> bool:
         return self.coordinator.last_update_success and self.coordinator.data is not None
 
@@ -158,9 +159,10 @@ class _BaseExtraSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         self._host = entry.data[CONF_HOST]
         self._entry = entry
+        self._attr_has_entity_name = True
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, self._host)},
-            name=f"nanoBeemesPro Reader ({self._host})",
+            name=f"nanoBeemesPro ({self._host})",
             manufacturer="BSED GmbH",
             model="nanoBeemesPro",
             configuration_url=f"http://{self._host}",
@@ -177,7 +179,7 @@ class BsedPowerEstimateSensor(_BaseExtraSensor):
     def __init__(self, coordinator: BsedLesekopfCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{self._host}_power_estimate"
-        self._attr_name = "Geschätzte Wirkleistung"
+        self._attr_translation_key = "power_estimate"
         self._attr_icon = "mdi:chart-line"
         self._attr_native_unit_of_measurement = "W"
         self._attr_device_class = SensorDeviceClass.POWER
@@ -189,7 +191,7 @@ class BsedPowerEstimateSensor(_BaseExtraSensor):
 
     @property
     def extra_state_attributes(self) -> dict | None:
-        return {"estimate_source": "energy_delta", "basis": "1.8.0/2.8.0-Zählerstände"}
+        return {"estimate_source": "energy_delta", "basis": "1.8.0/2.8.0 meter readings"}
 
     @property
     def available(self) -> bool:
@@ -203,7 +205,7 @@ class BsedMeasurementSourceSensor(_BaseExtraSensor):
     def __init__(self, coordinator: BsedLesekopfCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{self._host}_measurement_source"
-        self._attr_name = "Messquelle (Echt/Schätzung)"
+        self._attr_translation_key = "measurement_source"
         self._attr_icon = "mdi:swap-horizontal"
 
     @property
@@ -238,7 +240,7 @@ class BsedPowerEffectiveSensor(_BaseExtraSensor):
     def __init__(self, coordinator: BsedLesekopfCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{self._host}_power_effective"
-        self._attr_name = "Wirkleistung (effektiv)"
+        self._attr_translation_key = "power_effective"
         self._attr_icon = "mdi:lightning-bolt-outline"
         self._attr_native_unit_of_measurement = "W"
         self._attr_device_class = SensorDeviceClass.POWER
@@ -313,7 +315,7 @@ class BsedPowerDirectionEffectiveSensor(_BsedDirectionSensor):
         super().__init__(coordinator, entry, is_import)
         suffix = "import" if is_import else "export"
         self._attr_unique_id = f"{self._host}_power_{suffix}_effective"
-        self._attr_name = "Entnahme (effektiv)" if is_import else "Einspeisung (effektiv)"
+        self._attr_translation_key = f"power_{suffix}_effective"
         if is_import:
             self._attr_icon = "mdi:transmission-tower-import"
         else:
@@ -348,9 +350,7 @@ class BsedPowerDirectionRawSensor(_BsedDirectionSensor):
         super().__init__(coordinator, entry, is_import)
         suffix = "import" if is_import else "export"
         self._attr_unique_id = f"{self._host}_16_7_0_{suffix}_raw"
-        self._attr_name = (
-            "16.7.0 - Entnahme (Rohdaten)" if is_import else "16.7.0 - Einspeisung (Rohdaten)"
-        )
+        self._attr_translation_key = f"active_power_{suffix}_raw"
         if is_import:
             self._attr_icon = "mdi:transmission-tower-import"
         else:
@@ -381,12 +381,13 @@ class BsedZaehlerSensor(CoordinatorEntity, SensorEntity):
         super().__init__(coordinator)
         host = entry.data[CONF_HOST]
         self._attr_unique_id = f"{host}_zaehler_nr"
-        self._attr_name = "Zählernummer"
+        self._attr_has_entity_name = True
+        self._attr_translation_key = "meter_number"
         self._attr_icon = "mdi:counter"
         self._attr_entity_registry_enabled_default = True
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, host)},
-            name=f"nanoBeemesPro Reader ({host})",
+            name=f"nanoBeemesPro ({host})",
             manufacturer="BSED GmbH",
             model="nanoBeemesPro",
             configuration_url=f"http://{host}",

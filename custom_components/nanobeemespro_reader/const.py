@@ -24,52 +24,53 @@ STATUS_MISS_NEEDED = 5   # 16.7.0 fehlt n-in-Folge -> Status 'off'
 EST_MIN_DELTA_WH = 1.0
 # -----------------------------------------------------------------------------
 
-# Mapping: descr-Wert aus JSON → (sensor_name, unit, device_class, state_class)
+# Mapping: descr-Wert aus JSON → (translation_key, unit, device_class, state_class)
+# Die Anzeigenamen liegen in translations/<lang>.json (entity.sensor.<key>.name).
 OBIS_SENSORS = {
     "1.8.0": {
-        "name": "Wirkenergie Bezug gesamt",
+        "key": "energy_import_total",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-import",
     },
     "1.8.1": {
-        "name": "Wirkenergie Bezug Tarif 1",
+        "key": "energy_import_tariff_1",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-import",
     },
     "1.8.2": {
-        "name": "Wirkenergie Bezug Tarif 2",
+        "key": "energy_import_tariff_2",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-import",
     },
     "2.8.0": {
-        "name": "Wirkenergie Einspeisung gesamt",
+        "key": "energy_export_total",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-export",
     },
     "2.8.1": {
-        "name": "Wirkenergie Einspeisung Tarif 1",
+        "key": "energy_export_tariff_1",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-export",
     },
     "2.8.2": {
-        "name": "Wirkenergie Einspeisung Tarif 2",
+        "key": "energy_export_tariff_2",
         "unit": "kWh",
         "device_class": "energy",
         "state_class": "total_increasing",
         "icon": "mdi:transmission-tower-export",
     },
     "16.7.0": {
-        "name": "Aktuelle Wirkleistung",
+        "key": "active_power",
         "unit": "W",
         "device_class": "power",
         "state_class": "measurement",

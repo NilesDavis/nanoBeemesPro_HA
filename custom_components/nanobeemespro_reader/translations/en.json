@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up nanoBeemesPro Reader",
+        "data": {
+          "host": "IP address or hostname of the reading head",
+          "scan_interval": "Polling interval (seconds)",
+          "power_factor": "Transformer factor for energy values (default: 1.0)",
+          "invert_power": "Invert power (invert 16.7.0)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the reading head",
+      "invalid_response": "Invalid response from the reading head"
+    },
+    "abort": {
+      "already_configured": "The reading head is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure nanoBeemesPro Reader",
+        "data": {
+          "host": "IP address or hostname of the reading head",
+          "scan_interval": "Polling interval (seconds)",
+          "power_factor": "Transformer factor for energy values (default: 1.0)",
+          "invert_power": "Invert power (invert 16.7.0)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the reading head",
+      "invalid_response": "Invalid response from the reading head"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy_import_total": { "name": "Total energy import" },
+      "energy_import_total_raw": { "name": "Total energy import (raw)" },
+      "energy_import_tariff_1": { "name": "Energy import tariff 1" },
+      "energy_import_tariff_1_raw": { "name": "Energy import tariff 1 (raw)" },
+      "energy_import_tariff_2": { "name": "Energy import tariff 2" },
+      "energy_import_tariff_2_raw": { "name": "Energy import tariff 2 (raw)" },
+      "energy_export_total": { "name": "Total energy export" },
+      "energy_export_total_raw": { "name": "Total energy export (raw)" },
+      "energy_export_tariff_1": { "name": "Energy export tariff 1" },
+      "energy_export_tariff_1_raw": { "name": "Energy export tariff 1 (raw)" },
+      "energy_export_tariff_2": { "name": "Energy export tariff 2" },
+      "energy_export_tariff_2_raw": { "name": "Energy export tariff 2 (raw)" },
+      "active_power": { "name": "Active power" },
+      "active_power_raw": { "name": "Active power (raw)" },
+      "power_estimate": { "name": "Estimated active power" },
+      "measurement_source": { "name": "Measurement source (real/estimated)" },
+      "power_effective": { "name": "Active power (effective)" },
+      "power_import_effective": { "name": "Import power (effective)" },
+      "power_export_effective": { "name": "Export power (effective)" },
+      "active_power_import_raw": { "name": "Import power (raw)" },
+      "active_power_export_raw": { "name": "Export power (raw)" },
+      "meter_number": { "name": "Meter number" }
+    }
+  }
+}
